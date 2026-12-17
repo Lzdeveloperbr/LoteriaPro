@@ -71,7 +71,7 @@ export function jackpotOdds(id:LotteryId,ticket:Ticket):number|null {
   if(r.format==='columns') {
     const cols=ticket.columns||[];
     if(cols.length!==7||cols.some(c=>c.length<1||c.length>3)) return null;
-    return cols.reduce((p,c)=>p*c.length,1);
+    return 10_000_000 / cols.reduce((p,c)=>p*c.length,1);
   }
   const count=ticket.numbers?.length||0;
   if(count<r.minPicks||count>r.maxPicks) return null;
