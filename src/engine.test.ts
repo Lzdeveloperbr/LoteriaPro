@@ -12,5 +12,5 @@ describe('regras por modalidade',()=>{
 });
 describe('probabilidade da faixa principal',()=>{
  it('Mega-Sena simples: 1 em 50.063.860',()=>{expect(jackpotOdds('mega',{numbers:[1,2,3,4,5,6]})).toBe(50063860);});
- it('Super Sete simples: 1 em 10 milhões',()=>{expect(jackpotOdds('super',{columns:[[1],[2],[3],[4],[5],[6],[7]]})).toBe(1);});
+ it('Super Sete simples: 1 em 10 milhões',()=>{expect(jackpotOdds('super',{columns:[[1],[2],[3],[4],[5],[6],[7]]})).toBe(10_000_000);});
 });
