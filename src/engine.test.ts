@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
-import {combinations,validateTicket,jackpotOdds,LOTTERIES} from './engine';
+import {combinations,combinationsExact,validateTicket,jackpotOdds,LOTTERIES} from './engine';
 describe('combinatória',()=>{
- it('calcula combinações conhecidas',()=>{expect(combinations(60,6)).toBe(50063860);expect(combinations(25,15)).toBe(3268760);expect(combinations(100,20)).toBe(535983370403809682970);});
+ it('calcula combinações conhecidas',()=>{expect(combinations(60,6)).toBe(50063860);expect(combinations(25,15)).toBe(3268760);expect(combinationsExact(100,20)).toBe(535983370403809682970n);});
 });
 describe('regras por modalidade',()=>{
  it('valida apostas simples e múltiplas',()=>{expect(validateTicket('mega',{numbers:[1,2,3,4,5,6]}).valid).toBe(true);expect(validateTicket('mega',{numbers:[1,2,3,4,5]}).valid).toBe(false);expect(validateTicket('facil',{numbers:Array.from({length:15},(_,i)=>i+1)}).valid).toBe(true);});
