@@ -26,12 +26,13 @@ export const LOTTERIES: Record<LotteryId, LotteryRule> = {
   milhao: {id:'milhao',name:'+Milionária',min:1,max:50,minPicks:6,maxPicks:12,drawPicks:6,drawsPerContest:1,format:'pool',extras:{trevos:{min:1,max:6,pick:2}}}
 };
 
-export function combinations(n:number,k:number):number {
-  if (!Number.isInteger(n)||!Number.isInteger(k)||n<0||k<0||k>n) return 0;
-  k=Math.min(k,n-k); let value=1;
-  for(let i=1;i<=k;i++) value=value*(n-k+i)/i;
-  return Math.round(value);
+export function combinationsExact(n:number,k:number):bigint {
+  if (!Number.isInteger(n)||!Number.isInteger(k)||n<0||k<0||k>n) return 0n;
+  k=Math.min(k,n-k); let value=1n;
+  for(let i=1;i<=k;i++) value=value*BigInt(n-k+i)/BigInt(i);
+  return value;
 }
+export function combinations(n:number,k:number):number { return Number(combinationsExact(n,k)); }
 function uniqueInRange(values:number[],min:number,max:number,label:string,errors:string[]) {
   if(!Array.isArray(values)) { errors.push(label+': lista ausente.'); return; }
   if(values.some(v=>!Number.isInteger(v)||v<min||v>max)) errors.push(label+': há valores fora do intervalo permitido.');
