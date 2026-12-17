@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const games = {
   mega: 'megasena', facil: 'lotofacil', quina: 'quina', mania: 'lotomania',
@@ -12,7 +12,7 @@ for (const [id, slug] of Object.entries(games)) {
   const url = `${base}/${slug}`;
   try {
     const response = await fetch(url, {
-      headers: { accept: 'application/json, text/plain, */*', 'user-agent': 'LoteriaIntelligencePRO/0.2 (+https://github.com/Lzdeveloperbr/LoteriaPro)' },
+      headers: { accept: 'application/json, text/plain, */*', 'user-agent': 'Mozilla/5.0 (compatible; LoteriaIntelligencePRO/0.2; +https://github.com/Lzdeveloperbr/LoteriaPro)', referer: 'https://www.loterias.caixa.gov.br/', origin: 'https://www.loterias.caixa.gov.br' },
       signal: AbortSignal.timeout(20000)
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -41,10 +41,17 @@ for (const [id, slug] of Object.entries(games)) {
   } catch (error) {
     failures++;
     console.error(`FALHA ${id}: ${error instanceof Error ? error.message : String(error)}`);
-    await writeFile(`public/results/${id}.json`, JSON.stringify({
-      source: 'CAIXA Econômica Federal', lottery: id, fetchedAt: new Date().toISOString(),
-      available: false, error: 'Não foi possível atualizar este resultado; tente novamente mais tarde.'
-    }, null, 2) + '\n');
+    // Preserve the last successful official result when CAIXA temporarily blocks the runner.
+    try {
+      const cached = JSON.parse(await readFile(`public/results/${id}.json`, 'utf8'));
+      if (!Number.isInteger(Number(cached.contest)) || !Array.isArray(cached.numbers)) throw new Error('No valid cache');
+      console.log(`CACHE ${id}: mantendo concurso oficial ${cached.contest}`);
+    } catch {
+      await writeFile(`public/results/${id}.json`, JSON.stringify({
+        source: 'CAIXA Econômica Federal', lottery: id, fetchedAt: new Date().toISOString(),
+        available: false, error: 'A CAIXA não disponibilizou este resultado durante a atualização automática.'
+      }, null, 2) + '\n');
+    }
   }
 }
 await writeFile('public/results/index.json', JSON.stringify({
