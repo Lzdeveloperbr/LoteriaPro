@@ -7,7 +7,7 @@ describe('regras por modalidade',()=>{
  it('valida apostas simples e múltiplas',()=>{expect(validateTicket('mega',{numbers:[1,2,3,4,5,6]}).valid).toBe(true);expect(validateTicket('mega',{numbers:[1,2,3,4,5]}).valid).toBe(false);expect(validateTicket('facil',{numbers:Array.from({length:15},(_,i)=>i+1)}).valid).toBe(true);});
  it('exige 50 dezenas na Lotomania',()=>{expect(validateTicket('mania',{numbers:Array.from({length:50},(_,i)=>i)}).valid).toBe(true);expect(validateTicket('mania',{numbers:Array.from({length:49},(_,i)=>i)}).valid).toBe(false);});
  it('valida extras de Dia de Sorte e +Milionária',()=>{expect(validateTicket('dia',{numbers:[1,2,3,4,5,6,7],month:12}).valid).toBe(true);expect(validateTicket('milhao',{numbers:[1,2,3,4,5,6],trevos:[2,5]}).valid).toBe(true);});
- it('valida colunas do Super Sete',()=>{expect(validateTicket('super',{columns:[[1],[2],[3],[4],[5],[6],[7]]}).valid).toBe(true);expect(validateTicket('super',{columns:[[1,2],[2],[3],[4],[5],[6],[7]]}).valid).toBe(false);});
+ it('valida colunas do Super Sete',()=>{expect(validateTicket('super',{columns:[[1],[2],[3],[4],[5],[6],[7]]}).valid).toBe(true);expect(validateTicket('super',{columns:[[1],[2,3],[3,4],[4,5],[5,6,7],[6,7,8],[7,8]]}).valid).toBe(false);});
  it('mantém parâmetros para as nove modalidades',()=>{expect(Object.keys(LOTTERIES)).toHaveLength(9);});
 });
 describe('probabilidade da faixa principal',()=>{
